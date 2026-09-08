@@ -1,14 +1,14 @@
 # Challenge / Solution signature review
 
-Reviewed locally on 8 September 2026. **This is not a completed Comparator or NanoDa run.**
+Updated locally on 8 September 2026 after GitHub workflow run 6 rejected a generated numeral witness. **This review does not establish a successful full Comparator or NanoDa run.**
 
 ## Frozen statement surface
 
-- `Challenge.lean`: 251 lines; SHA256 `411920E886D2C28FF361C6F7245A49BDFB1AB9C8ED42A50A9C204F864000C851`.
+- `Challenge.lean`: 270 lines, 12,789 bytes; SHA256 `9358C3B53246440095F6A2D96EBACF1719BF3A5887D43BA6C7D3E01615E7141E`.
 - `Solution.lean`: SHA256 `E58C21E1E0190E97513100CF13E9B4813F16A7AA94F58A852A21E384125C222F`.
-- Challenge imports six Mathlib modules and no project module. The independent closure review is in `challenge-review.md`.
+- Challenge imports six Mathlib modules and no project module. The historical independent semantic and closure review, followed by a separately labeled engineering update, is in `challenge-review.md`.
 - Solution imports `GraphMatrices.FullClassification`, supplying the original proved declarations without importing Challenge or redeclaring its mathematical objects.
-- Both modules compile under the copied project's Lean v4.33.0 and pinned Mathlib environment. Challenge has exactly three intentional headline theorem stubs; all its definitions and its three elementary helper theorems have explicit values or proofs.
+- Both modules compile under the copied project's Lean v4.33.0 and pinned Mathlib environment. Challenge has exactly three intentional headline theorem stubs; all its definitions, its three elementary helper theorems, and its two explicit numeral-witness theorems have concrete values or proofs.
 
 ## Comparator configuration
 
@@ -20,7 +20,7 @@ The advertised `theorem_names` are exactly:
 
 Use `definition_names: []`. In Comparator this field denotes definitions whose values are deliberately left unspecified, not ordinary fixed definitions to compare. This Challenge has **no definition holes**. Comparator recursively compares the fixed definitions used by the advertised theorem statements.
 
-The other explicit Challenge theorems are the proved helpers `GraphMatrices.signInput_symmetric`, `GraphMatrices.separates_univ`, and `GraphMatrices.exists_separator_card`. They are not separate advertised research results.
+The other explicit Challenge theorems are the proved helpers `GraphMatrices.signInput_symmetric`, `GraphMatrices.separates_univ`, and `GraphMatrices.exists_separator_card`. The two additional proved numeral witnesses are `GraphMatrices.polynomialExponent._proof_1` and `GraphMatrices.Classification.Shape.rate._proof_1`. These five helpers are not separate advertised research results, and their bodies are not excluded from the local comparison.
 
 The complete ordinary definition/abbreviation inventory is:
 
@@ -33,15 +33,23 @@ The complete ordinary definition/abbreviation inventory is:
 
 The two structures are `GraphMatrices.FiniteLaw` and `GraphMatrices.Classification.Shape`, with their ordinary generated constructors, projections and eliminators. All 38 definitions/abbreviations and both structures are fixed, not solution-selected objects.
 
-## Checks performed
+## Current structural checks
 
-A local Lean diagnostic loaded the Challenge and Solution as separate environments. It checked every `GraphMatrices.`-prefixed declaration in the Challenge environment, including generated structure declarations and auxiliaries, against the same qualified name in Solution. Universe parameters were renamed consistently by position; binder names and expression metadata were erased. Argument order, binder kind, constants, universe structure and expression structure were retained.
+The executable diagnostic `verification/diagnostics/signature_body_review.lean` loads Challenge and Solution as separate environments. It checks every `GraphMatrices.`-prefixed declaration in the Challenge environment, including generated structure declarations and auxiliaries, against the same qualified name in Solution. Universe parameter names must match literally; no universe renaming is performed. Binder names and expression metadata are erased. Argument order, binder kind, constants, universe structure, and expression structure are retained. No reduction, proof irrelevance, or constant-name substitution is used to make bodies agree.
 
-**Result: 102 declaration signatures compared; zero mismatches.**
+**Result: 104 declaration signatures compared; zero mismatches. All 95 non-headline declaration bodies compared; zero structural differences.**
 
-This check caught and corrected implicit-parameter order differences in the initial draft of `FiniteLaw.independentProduct`, `signGraphMatrix`, and `OffDiagonalModel.offDiagonalGraphMatrix`. The frozen version above has the original parameter order.
+The body check uses `ConstantInfo.value? (allowOpaque := true)`, so it includes helper theorem proofs and opaque bodies as well as ordinary definitions. It excludes exactly the bodies of the three advertised theorem stubs listed above; their signatures are still checked. It rejects a missing advertised theorem or missing same-name Solution declaration, a signature difference, either side lacking the other's body, or a body difference. Any such failure makes `lake env lean verification/diagnostics/signature_body_review.lean` exit nonzero.
 
-The same diagnostic compared 63 definition bodies (including generated definitions). Sixty were structurally identical after the same normalization. The only three structural differences were in `polynomialExponent`, `logarithmicExponent`, and `Classification.Shape.rate`: the compiler reused a different generated proof of `(1 + 1).AtLeastTwo` while elaborating the numeral `2`. No arithmetic operation or mathematical argument differed. Both relevant equalities were independently accepted by Lean with `rfl`:
+`lake build Challenge` and `python scripts/validate_comparator.py` also pass for the source fingerprint above. Challenge still imports only the same six Mathlib modules and contains exactly three intentional `sorry` stubs. The two explicit numeral witnesses use the concrete proof term `@Nat.instAtLeastTwoHAddOfNat 1 (@Nat.instNeZeroSucc 0)` and narrow local-instance scopes. Five declaration headers additionally pin the universe parameter names used by the separately compiled Solution. The mathematical formulas and the substantive proof development were not changed.
+
+The diagnostic and captured output are under `verification/diagnostics/` and remain separate from Challenge, Solution, and the Lake build targets. The existing `run.ps1` invokes this strengthened check and the earlier numeral-proof equality diagnostic. These are local diagnostics, not an independent proof checker.
+
+## Historical result and the run 6 correction
+
+The original 251-line snapshot, SHA256 `411920E886D2C28FF361C6F7245A49BDFB1AB9C8ED42A50A9C204F864000C851`, matched 102 declaration signatures. That review also corrected implicit-parameter order differences in the first draft of `FiniteLaw.independentProduct`, `signGraphMatrix`, and `OffDiagonalModel.offDiagonalGraphMatrix`.
+
+The original body diagnostic inspected only 63 ordinary definition bodies and printed, without failing, three structural differences: `polynomialExponent`, `logarithmicExponent`, and `Classification.Shape.rate`. Lean had reused `fairBitLaw._proof_1` while elaborating the real numeral `2` in the single Challenge module, whereas the separate Solution source modules used their own generated numeral witnesses. Both equalities below were accepted by Lean with `rfl`:
 
 ```lean
 example : GraphMatrices.fairBitLaw._proof_1 =
@@ -50,15 +58,31 @@ example : GraphMatrices.fairBitLaw._proof_1 =
     GraphMatrices.Classification.Shape.rate._proof_1 := rfl
 ```
 
-These auxiliary names are compiler-generated and unstable across refactors; they are recorded only to explain this frozen snapshot's diagnostic result. They are not used as submission API.
+Those equalities explain the mathematical equivalence but do not meet Comparator's stricter structural comparison. GitHub workflow run 6 reached the actual comparison and rejected `GraphMatrices.logarithmicExponent` with `Const does not match between challenge and target`. Treating the earlier `rfl` checks as sufficient evidence for that step would have been incorrect.
 
-The executable diagnostic sources, captured outputs, exit status, and a short
-rerun command are preserved under `verification/diagnostics/`. They remain
-separate from Challenge, Solution, and the Lake build targets.
+The 270-line Challenge explicitly proves the two witness declarations under the source-module names and uses each only in the appropriate local scope. Both the witnesses' names and their proof bodies now match the corresponding Solution declarations. The witnesses have no analytic content; they certify that the natural number `1 + 1` is at least two. Their names depend on the pinned source and compiler, so future refactors require rerunning the structural check. The historical semantic review is retained unchanged before its clearly labeled follow-up in `challenge-review.md`.
+
+## Literal universe names in the exported comparison
+
+After the numeral correction, a local diagnostic using the actual pinned exporter and Comparator parser exposed another strict mismatch at `GraphMatrices.OffDiagonalModel.offDiagonalGraphMatrix`. The earlier diagnostic had renamed universe parameters by position before comparing expressions; that normalization concealed a distinction preserved in the exported constants. The actual exported comparison identified exactly five declarations with differing literal universe names:
+
+| Declaration | Earlier Challenge names | Solution names |
+|---|---|---|
+| `FiniteLaw.independentProduct` | `[u_1, u_2]` | `[u_1, u_3]` |
+| `euclideanOperator` | `[u_2, u_3]` | `[u_1, u_2]` |
+| `spectralNorm` | `[u_2, u_3]` | `[u_1, u_2]` |
+| `signGraphMatrix` | `[u_2]` | `[u_1]` |
+| `OffDiagonalModel.offDiagonalGraphMatrix` | `[u_2]` | `[u_1]` |
+
+The final source pins these names with explicit universe parameters and `Type u_1` annotations in the five headers. These are names for the same universe-polymorphic parameters, with no change to their ordering, constraints, argument types up to renaming, or mathematical meaning. The tracked diagnostic now requires literal `levelParams` equality and compares expressions without universe-name normalization. Its only body exclusions remain the three explicit advertised theorem stubs.
+
+A separate raw-environment audit found zero remaining literal-universe, alpha-expression, declaration-kind, reducibility-hint/height, safety, mutual-block, or inductive/constructor/recursor metadata differences. That local audit is not a substitute for comparing the exported constants or replaying proofs.
+
+**Actual exported-constant comparison of the final fingerprint: passed locally.** The project-toolchain exporter at `15f6055e299ad5b89345e533cc2192f4cc00f659` exported the same declaration roots used by CI. Comparator at `575674928e239f5bc452aab72d1dd7b0f1326494`, using its pinned parser and Lean v4.34.0-rc1, accepted both `Comparator.compareAt` and `Comparator.checkAxioms` on those exports. This native Windows diagnostic called the unmodified comparison and axiom-traversal functions directly; it did not run sandbox orchestration, NanoDa, or kernel replay. The complete Linux workflow remains a separate required check.
 
 ## Confidence and limits
 
-The signature audit, explicit-body comparison, proof-irrelevance checks, native module builds, and independent semantic review provide strong local evidence that the standalone statement is the one proved by the copied development. They do not reproduce Comparator's sandboxed export, dependency comparison, kernel replay, or independent NanoDa replay. The strict local Comparator runner stopped at the host sandbox preflight; actual Comparator verification has **not been executed** and must not be reported as passed.
+The current signature and all-body diagnostic, native build, and historical semantic review support the correspondence of the standalone statement to the copied development. They do not reproduce Comparator's full exported-constant comparison, sandboxed execution, kernel replay, or independent NanoDa replay. The initial strict local runner stopped at host sandbox preflight; later GitHub run 6 executed the actual comparison and failed as described above. This note records the source correction and local diagnostics only. A successful full Comparator/NanoDa result must be established by its own verification logs and must not be inferred from this review.
 
 The advertised mathematics remains precisely the fixed-positive-moment classification and its expectation/half-integer corollaries. Uniform logarithmic moment ranges, upper-tail corollaries and finite-independence extensions are not additional advertised Challenge theorems.
 

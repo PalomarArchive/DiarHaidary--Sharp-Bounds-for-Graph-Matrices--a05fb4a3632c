@@ -44,7 +44,7 @@ def expect {α : Type*} [Fintype α] (μ : FiniteLaw α) (f : α → ℝ) : ℝ 
   ∑ x, μ.weight x * f x
 
 /-- Joint mass is the product of the individual coordinate masses. -/
-def independentProduct {α ι : Type*} [Fintype ι] [DecidableEq ι] [Fintype α]
+def independentProduct.{u_1, u_3} {α : Type u_1} {ι : Type u_3} [Fintype ι] [DecidableEq ι] [Fintype α]
     (μ : ι → FiniteLaw α) : FiniteLaw (ι → α) where
   weight x := ∏ i, (μ i).weight (x i)
   weight_nonneg x := Finset.prod_nonneg fun i _hi => (μ i).weight_nonneg (x i)
@@ -96,7 +96,7 @@ def graphMatrix (G : SimpleGraph α) (left : Fin r ↪ α) (right : Fin s ↪ α
     then ∏ e ∈ G.edgeFinset, edgeWeight W hW φ e else 0
 
 /-- The graph matrix evaluated at the symmetric sign input. -/
-def signGraphMatrix {n r s : ℕ} {α : Type*} [Fintype α] [DecidableEq α]
+def signGraphMatrix {n r s : ℕ} {α : Type u_1} [Fintype α] [DecidableEq α]
     (G : SimpleGraph α) (left : Fin r ↪ α) (right : Fin s ↪ α)
     (σ : Sym2 (Fin n) → Bool) : Matrix (Fin r → Fin n) (Fin s → Fin n) ℝ :=
   graphMatrix G left right (signInput σ) (signInput_symmetric σ)
@@ -110,19 +110,19 @@ def extendSigns (σ : EdgeCoordinate n → Bool) : Sym2 (Fin n) → Bool :=
   fun e => if he : e.IsDiag then false else σ ⟨e, he⟩
 
 /-- The actual sign graph matrix, depending only on off-diagonal coordinates. -/
-def offDiagonalGraphMatrix {n r s : ℕ} {α : Type*} [Fintype α] [DecidableEq α]
+def offDiagonalGraphMatrix {n r s : ℕ} {α : Type u_1} [Fintype α] [DecidableEq α]
     (G : SimpleGraph α) (left : Fin r ↪ α) (right : Fin s ↪ α)
     (σ : EdgeCoordinate n → Bool) : Matrix (Fin r → Fin n) (Fin s → Fin n) ℝ :=
   signGraphMatrix G left right (extendSigns σ)
 end OffDiagonalModel
 
 /-- The actual linear operator between Euclidean coordinate spaces. -/
-def euclideanOperator {m n : Type*} [Fintype m] [Fintype n] [DecidableEq n]
+def euclideanOperator {m : Type u_1} {n : Type*} [Fintype m] [Fintype n] [DecidableEq n]
     (A : Matrix m n ℝ) : EuclideanSpace ℝ n →L[ℝ] EuclideanSpace ℝ m :=
   (Matrix.toEuclideanLin.trans LinearMap.toContinuousLinearMap) A
 
 /-- Euclidean operator norm, not an entrywise matrix norm. -/
-def spectralNorm {m n : Type*} [Fintype m] [Fintype n] [DecidableEq n]
+def spectralNorm {m : Type u_1} {n : Type*} [Fintype m] [Fintype n] [DecidableEq n]
     (A : Matrix m n ℝ) : ℝ := ‖euclideanOperator A‖
 
 /-- The graph induced on roles outside the deleted vertex set. -/
@@ -188,6 +188,14 @@ def isolatedInteriors (G : SimpleGraph α) (U V : Finset α) : Finset α := by
 def isolatedInteriorCount (G : SimpleGraph α) (U V : Finset α) : ℕ :=
   (isolatedInteriors G U V).card
 
+/- These explicit numeral witnesses preserve the names assigned in the separate
+source modules, so the independent Challenge has identical exported definitions. -/
+theorem polynomialExponent._proof_1 : Nat.AtLeastTwo (1 + 1) :=
+  @Nat.instAtLeastTwoHAddOfNat 1 (@Nat.instNeZeroSucc 0)
+
+section
+attribute [local instance] polynomialExponent._proof_1
+
 /-- Polynomial exponent (number of roles + isolated interiors - separator size)/2. -/
 def polynomialExponent (G : SimpleGraph α) (U V : Finset α) : ℝ :=
   ((Fintype.card α : ℝ) + isolatedInteriorCount G U V - minimumSeparatorSize G U V) / 2
@@ -195,6 +203,8 @@ def polynomialExponent (G : SimpleGraph α) (U V : Finset α) : ℝ :=
 /-- Logarithmic exponent: half the maximum attached floating component count. -/
 def logarithmicExponent (G : SimpleGraph α) (U V : Finset α) : ℝ :=
   (maximumAttachedFloatingCount G U V : ℝ) / 2
+
+end
 
 namespace Classification
 /-- Fixed finite simple shape with two ordered, possibly overlapping boundaries. -/
@@ -214,9 +224,18 @@ def Shape.rightVertices (H : Shape) : Finset (Fin H.vertexCount) := Finset.univ.
 def Shape.f (H : Shape) : ℝ := polynomialExponent H.graph H.leftVertices H.rightVertices
 /-- Logarithmic exponent of this shape. -/
 def Shape.g (H : Shape) : ℝ := logarithmicExponent H.graph H.leftVertices H.rightVertices
+theorem Shape.rate._proof_1 : Nat.AtLeastTwo (1 + 1) :=
+  @Nat.instAtLeastTwoHAddOfNat 1 (@Nat.instNeZeroSucc 0)
+
+section
+attribute [local instance] Shape.rate._proof_1
+
 /-- The exact polynomial-times-logarithm scale, using real powers. -/
 def Shape.rate (H : Shape) (n : ℕ) : ℝ :=
   (n : ℝ) ^ H.f * (Real.log (2 * (n : ℝ))) ^ H.g
+
+end
+
 /-- Operator norm of the actual globally injective matrix. -/
 def Shape.randomNorm (H : Shape) (n : ℕ) (σ : OffDiagonalModel.EdgeCoordinate n → Bool) : ℝ :=
   spectralNorm (OffDiagonalModel.offDiagonalGraphMatrix H.graph H.left H.right σ)

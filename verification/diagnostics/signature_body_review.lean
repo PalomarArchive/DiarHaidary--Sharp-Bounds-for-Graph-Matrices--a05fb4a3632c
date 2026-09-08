@@ -1,6 +1,8 @@
 import Lean
 /-! Local diagnostic only: inspection of two compiled environments, not an
-independent proof checker or a replacement for Comparator. -/
+independent proof checker or a replacement for Comparator. Every declaration
+signature is checked. The only omitted bodies are the three advertised theorem
+stubs; helper theorem and opaque bodies are compared without proof reduction. -/
 
 open Lean
 partial def reviewEraseBinderNames : Expr → Expr
@@ -18,20 +20,36 @@ partial def reviewEraseBinderNames : Expr → Expr
   let mut mismatches := 0
   let mut bodies := 0
   let mut bodyMismatches := 0
+  -- These are the exact advertised theorem holes, not a namespace exclusion.
+  let headlineTheorems := [
+    `GraphMatrices.Classification.full_dense_sign_classification,
+    `GraphMatrices.Classification.expected_dense_sign_classification,
+    `GraphMatrices.Classification.classification_logarithmic_exponent]
+  for nm in headlineTheorems do
+    if (challenge.find? nm).isNone || (solution.find? nm).isNone then
+      throw (IO.userError s!"Missing advertised theorem: {nm}")
   for (nm, ca) in challenge.constants.toList do
     if "GraphMatrices.".isPrefixOf nm.toString then
       let some cb := solution.find? nm | throw (IO.userError s!"Missing solution declaration: {nm}")
-      let ls := ca.levelParams.mapIdx (fun i _ => Level.param (Name.num `reviewLevel i))
-      let normA := fun (e : Expr) => reviewEraseBinderNames (e.instantiateLevelParams ca.levelParams ls)
-      let normB := fun (e : Expr) => reviewEraseBinderNames (e.instantiateLevelParams cb.levelParams ls)
-      if ca.levelParams.length != cb.levelParams.length || !((normA ca.type).equal (normB cb.type)) then
+      -- Literal universe parameter names matter to the actual exporter/Comparator.
+      -- Do not rename them to manufacture equality between separate modules.
+      let normA := reviewEraseBinderNames
+      let normB := reviewEraseBinderNames
+      if ca.levelParams != cb.levelParams || !((normA ca.type).equal (normB cb.type)) then
         IO.println s!"TYPE MISMATCH {nm}"
         mismatches := mismatches + 1
       count := count + 1
-      if let .defnInfo da := ca then
-        if let some vb := cb.value? then
+      if !headlineTheorems.contains nm then
+        match ca.value? (allowOpaque := true), cb.value? (allowOpaque := true) with
+        | some va, some vb =>
           bodies := bodies + 1
-          if !((normA da.value).equal (normB vb)) then
+          if !((normA va).equal (normB vb)) then
             IO.println s!"BODY DIFFERENCE {nm}"
             bodyMismatches := bodyMismatches + 1
-  IO.println s!"Compared {count} signatures; mismatches={mismatches}. Compared {bodies} definition bodies; structural differences={bodyMismatches}."
+        | none, none => pure ()
+        | _, _ =>
+          IO.println s!"MISSING BODY {nm}"
+          bodyMismatches := bodyMismatches + 1
+  IO.println s!"Compared {count} signatures; mismatches={mismatches}. Compared {bodies} non-headline declaration bodies; structural differences={bodyMismatches}."
+  if mismatches != 0 || bodyMismatches != 0 then
+    throw (IO.userError "Challenge/Solution structural comparison failed")
