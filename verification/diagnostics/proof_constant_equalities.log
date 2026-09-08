@@ -1,0 +1,18 @@
+GraphMatrices.fairBitLaw._proof_1 : (1 + 1).AtLeastTwo
+verification/diagnostics/proof_constant_equalities.lean:7:7: warning: `GraphMatrices.fairBitLaw._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+GraphMatrices.polynomialExponent._proof_1 : (1 + 1).AtLeastTwo
+verification/diagnostics/proof_constant_equalities.lean:8:7: warning: `GraphMatrices.polynomialExponent._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+GraphMatrices.Classification.Shape.rate._proof_1 : (1 + 1).AtLeastTwo
+verification/diagnostics/proof_constant_equalities.lean:9:7: warning: `GraphMatrices.Classification.Shape.rate._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+verification/diagnostics/proof_constant_equalities.lean:11:10: warning: `GraphMatrices.fairBitLaw._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`
+verification/diagnostics/proof_constant_equalities.lean:13:10: warning: `GraphMatrices.fairBitLaw._proof_1` refers to an auto-generated auxiliary declaration. These are not stable across refactors; consider using a different approach.
+
+Note: This linter can be disabled with `set_option linter.auxLemma false`

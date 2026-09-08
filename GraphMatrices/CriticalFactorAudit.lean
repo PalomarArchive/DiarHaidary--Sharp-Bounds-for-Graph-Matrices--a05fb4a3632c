@@ -1,0 +1,10 @@
+import GraphMatrices.CriticalPatternUpper
+import GraphMatrices.GraphOccupationSchur
+
+/-! Kernel dependency audit of the actual critical and noncritical cutoff estimates. -/
+
+#print axioms GraphMatrices.GraphCriticalPatterns.critical_pattern_cutoff_bound_uniform
+#print axioms GraphMatrices.GraphCriticalPatterns.masked_noncritical_pattern_norm
+#print axioms GraphMatrices.GraphCriticalPatterns.poolPatternOperator_factorization
+#print axioms GraphMatrices.GraphCriticalPatterns.middle_sum_component_factorization
+#print axioms GraphMatrices.GraphCriticalPatterns.actual_registerSide_norm_sq_le

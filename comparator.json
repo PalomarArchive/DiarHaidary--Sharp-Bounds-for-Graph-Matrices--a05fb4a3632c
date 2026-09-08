@@ -1,0 +1,12 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "GraphMatrices.Classification.full_dense_sign_classification",
+    "GraphMatrices.Classification.expected_dense_sign_classification",
+    "GraphMatrices.Classification.classification_logarithmic_exponent"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

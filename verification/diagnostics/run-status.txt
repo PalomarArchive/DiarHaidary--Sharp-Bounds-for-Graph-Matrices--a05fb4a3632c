@@ -1,0 +1,3 @@
+Local diagnostics only; not Comparator or an independent checker.
+signature_body_review exit=0
+proof_constant_equalities exit=0

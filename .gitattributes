@@ -1,0 +1,6 @@
+# Preserve verified source bytes; Linux executables use LF.
+* -text
+*.sh text eol=lf
+*.py text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf

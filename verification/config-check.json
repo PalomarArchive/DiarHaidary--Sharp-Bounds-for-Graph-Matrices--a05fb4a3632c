@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "kind": "layout-config-only",
+  "toolchain": "leanprover/lean4:v4.33.0",
+  "theorem_names": [
+    "GraphMatrices.Classification.full_dense_sign_classification",
+    "GraphMatrices.Classification.expected_dense_sign_classification",
+    "GraphMatrices.Classification.classification_logarithmic_exponent"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "challenge_bytes": 12199,
+  "challenge_lines": 251,
+  "definition_names": [],
+  "enable_nanoda": true
+}

@@ -1,0 +1,69 @@
+{
+  "checked_at": "2026-09-08T16:31:01.5749273Z",
+  "scope": "Local Palomar Challenge/Solution/Comparator layout only",
+  "layout": "prepared",
+  "native_build": "passed",
+  "main_proof_endpoint": "complete",
+  "configuration": "passed",
+  "challenge_lines": 251,
+  "challenge_bytes": 12199,
+  "challenge_intentional_theorem_stubs": 3,
+  "solution_proof_holes": 0,
+  "comparator": "blocked",
+  "comparator_started": false,
+  "comparator_blockers": [
+    "Landlock ABI 1 is below this runner's required ABI 4 (TCP confinement)"
+  ],
+  "submitted": false,
+  "submission_metadata": "not requested",
+  "files": [
+    {
+      "path": "Challenge.lean",
+      "sha256": "411920e886d2c28ff361c6f7245a49bdfb1ab9c8ed42a50a9c204f864000c851"
+    },
+    {
+      "path": "Solution.lean",
+      "sha256": "e58c21e1e0190e97513100cf13e9b4813f16a7aa94f58a852a21e384125c222f"
+    },
+    {
+      "path": "comparator.json",
+      "sha256": "eea7490ceca9626c805524a3c316c3061f5961e843bee3b9c05e018b6ecc0a88"
+    },
+    {
+      "path": "lakefile.lean",
+      "sha256": "7bcb4b9502b5b4028f678116b7721f9e5b1c090b9695057afa60ed1d3bd28541"
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "3b73a0efb5ae3fb5c7deff463d4ef88f2f9e7ecffad12cb59db7d4fe2e252a09"
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "302cd63c54178885b89e669f33b38f12f4dd7ae7e5cac537b3203e3768d8fb2b"
+    },
+    {
+      "path": "scripts/tool-pins.json",
+      "sha256": "ced453d9c0edd49f4045d65a6cc0ac1603781723b2499648aed2becd70522211"
+    },
+    {
+      "path": "scripts/verify_comparator.py",
+      "sha256": "4abc41206dd581d880bd59d5637db56906c98bad455a019fb40063e140edcadd"
+    },
+    {
+      "path": "scripts/validate_comparator.py",
+      "sha256": "b1672669b6acc7a0d62d31e1d2bf1437f76dfd0c64943221b94b032049bc5dca"
+    },
+    {
+      "path": "scripts/sandbox_preflight.py",
+      "sha256": "484c9de7397f5105d4a3c592683bb91c276c6efaa0256c05a7b4da10cec50d9d"
+    },
+    {
+      "path": "scripts/verify-local.ps1",
+      "sha256": "5b400a47779da6cb92528dfc554dfe3d7ed21c45d413efce747d6e4d9e317d7b"
+    },
+    {
+      "path": ".github/workflows/verify.yml",
+      "sha256": "dc8f8c0a7309d81fb657f0ba333eb10650a2d2b6bde4a59efc90e2fd28ae37f5"
+    }
+  ]
+}

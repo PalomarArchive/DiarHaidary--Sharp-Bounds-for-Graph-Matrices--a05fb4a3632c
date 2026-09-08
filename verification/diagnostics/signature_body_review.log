@@ -1,0 +1,4 @@
+BODY DIFFERENCE GraphMatrices.logarithmicExponent
+BODY DIFFERENCE GraphMatrices.polynomialExponent
+BODY DIFFERENCE GraphMatrices.Classification.Shape.rate
+Compared 102 signatures; mismatches=0. Compared 63 definition bodies; structural differences=3.

@@ -1,0 +1,19 @@
+{
+  "kind": "local-tooling-checks",
+  "checked_at": "2026-09-08T16:29:25.2391434Z",
+  "configuration": "passed",
+  "python_compilation": "passed",
+  "regression_tests": {
+    "passed": 9,
+    "failed": 0
+  },
+  "bash_syntax": "passed",
+  "powershell_parse": "passed",
+  "workflow_yaml_parse": "passed",
+  "pinned_registry_helper_import": "passed",
+  "lean_4_33_policy_floor": "passed",
+  "matching_exporter_toolchain": "passed",
+  "comparator_execution": "blocked-before-start",
+  "linux_ci_execution": "not-run",
+  "submission": "not-requested-and-not-performed"
+}

@@ -1,0 +1,21 @@
+.lake/
+.tools/
+.palomar-cache/
+.verification-work/
+__pycache__/
+*.pyc
+docbuild/.lake/
+*.olean
+*.ilean
+*.trace
+*.hash
+Thumbs.db
+.DS_Store
+
+# Verbose local build transcripts; retain concise audit certificates and diagnostics.
+verification/build.log
+verification/challenge_solution_build.log
+verification/classification_target.log
+verification/layout_native_run.log
+verification/layout_final_check.log
+verification/layout_endpoint.log

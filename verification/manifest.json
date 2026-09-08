@@ -1,0 +1,818 @@
+{
+  "checked_at": "2026-09-08T16:21:55.5434386Z",
+  "lean_version": "Lean (version 4.33.0, x86_64-w64-windows-gnu, commit d8b18978322de05a8f3dba51ef03cf5461676c17, Release)",
+  "mathlib_revision": "db584cd6d46c92f209a44c0f1c829460d327499d",
+  "build": "passed",
+  "source_shortcut_scan": "passed",
+  "transitive_axiom_audit": "passed",
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "theorem_declarations_including_generated_auxiliaries": 2565,
+  "full_source_recheck": false,
+  "scope": "All exported GraphMatrices statements. The exact unconditional classification endpoint is checked separately by verify_full.ps1.",
+  "files": [
+    {
+      "path": "Audit.lean",
+      "sha256": "3786f9ac98667d57d2822ebd3eb8d5041e6bafdd9a7fd5cca418519122578375",
+      "bytes": 877
+    },
+    {
+      "path": "GraphMatrices.lean",
+      "sha256": "05065790d79367ccca5362cef7f2c38ae041f9836c276cfc634623a4b64fba93",
+      "bytes": 6400
+    },
+    {
+      "path": "GraphMatrices/ActualFloatingExcursions.lean",
+      "sha256": "6cf7a5ab49db482bfe493b5c640facebd2337839f30c669c8fb3819c5262a05e",
+      "bytes": 4116
+    },
+    {
+      "path": "GraphMatrices/AsymptoticTransfer.lean",
+      "sha256": "a7e97796b8772816ac4a463b2ea2cd5710cb73ab17374e61d880085f6a295a60",
+      "bytes": 8477
+    },
+    {
+      "path": "GraphMatrices/Basic.lean",
+      "sha256": "164de046b8f6c92c734da05afd3191df30c2ed673a2e607b9924e8260733cdc6",
+      "bytes": 468
+    },
+    {
+      "path": "GraphMatrices/BoundaryAmbient.lean",
+      "sha256": "4948408fbb728058081d4e71ef59c280307e3f4b82647898469cda6da759b751",
+      "bytes": 14719
+    },
+    {
+      "path": "GraphMatrices/BoundaryCreation.lean",
+      "sha256": "85d968da4b6b1d9cead61b679d6c8d3df22305345b1da9bbe0bb5f8d085a2dbd",
+      "bytes": 16139
+    },
+    {
+      "path": "GraphMatrices/BoundaryCreationNorm.lean",
+      "sha256": "7e833c8ef2d7216e0a75ca6040ea5ddc6751d15abc05cf6e66665f9ce9e0f100",
+      "bytes": 11103
+    },
+    {
+      "path": "GraphMatrices/ClassificationAssembly.lean",
+      "sha256": "8afe230397ca72b3db8d59ff83af5be179240e7e3f3cafd6cbfdb5a9e9020754",
+      "bytes": 1626
+    },
+    {
+      "path": "GraphMatrices/ClassificationTarget.lean",
+      "sha256": "9112d776fbaf71b8bf05569606d69d0536e72353d5ec06a5dc24609cf6d88901",
+      "bytes": 4074
+    },
+    {
+      "path": "GraphMatrices/ColoredCoreLowerBound.lean",
+      "sha256": "adb85f4e4058877377538f9f70a3000bcf0c88312c68584fb0d41d5ed1c0e286",
+      "bytes": 4162
+    },
+    {
+      "path": "GraphMatrices/ColoredMomentTransfer.lean",
+      "sha256": "363aed20d93b1a2564e8a126351389aa1c6b8cb16b4c6a7b79a1d4ae69ae1b4f",
+      "bytes": 3070
+    },
+    {
+      "path": "GraphMatrices/ColoredScalarExpectation.lean",
+      "sha256": "bc09439f2f216fb5ba4acf46badaa72878eaa97614c74f372173634aaaf247e1",
+      "bytes": 4088
+    },
+    {
+      "path": "GraphMatrices/ColoredSecondMoment.lean",
+      "sha256": "f88b54d145ee2ef4c41fd0522e7a4cec60a4b2d9d15f1d340c63ccb11e90d704",
+      "bytes": 21819
+    },
+    {
+      "path": "GraphMatrices/ColoredVacuumUpper.lean",
+      "sha256": "c6e6054ae5414840f05fd6c160735c496721055e9b08ace0dcc52f7fe216e1bd",
+      "bytes": 2317
+    },
+    {
+      "path": "GraphMatrices/ColorProjectionNorm.lean",
+      "sha256": "b198ba1f7c95d7ae6ad4cff5e2940ffb47612519200c004a7570837da34243cc",
+      "bytes": 31140
+    },
+    {
+      "path": "GraphMatrices/ComponentFieldScalarIdentity.lean",
+      "sha256": "14525ec328af17a6ec3dc22febf63bc3f44f08932f02994cb7c4245580ad56aa",
+      "bytes": 13897
+    },
+    {
+      "path": "GraphMatrices/ConditionalMaxProbability.lean",
+      "sha256": "e83c271d158a0209f50479331f6b99f0fe30e6b2e4ba843b8f9acc9ef3a0e7a5",
+      "bytes": 8273
+    },
+    {
+      "path": "GraphMatrices/ConditionalProductMoments.lean",
+      "sha256": "b2fe0884a84927ceb5f7de5d761d9dad37f05f69024e519fc39323d53ce04d47",
+      "bytes": 4308
+    },
+    {
+      "path": "GraphMatrices/ConditionalScalarBounds.lean",
+      "sha256": "52fd416947a1e0ba91fc769e9074a627d42ccc9aaeb62883d425903b994c9f8c",
+      "bytes": 12327
+    },
+    {
+      "path": "GraphMatrices/ConditionalScalarLaw.lean",
+      "sha256": "a20010154c2ad2676ab337a86c27d68749b94db8f2824e5450b73cbca69f3438",
+      "bytes": 8225
+    },
+    {
+      "path": "GraphMatrices/ConditionalScalarMoments.lean",
+      "sha256": "b7b975961f6ddb8bf40c0646fec1ee2f6d180914675ff7d5a9be5a4e07668487",
+      "bytes": 17038
+    },
+    {
+      "path": "GraphMatrices/ConnectedMomentCounting.lean",
+      "sha256": "74137980faf0c618a2ab07f1c6633830876b1ef867bf460c1f59eade91bb76be",
+      "bytes": 11552
+    },
+    {
+      "path": "GraphMatrices/ConnectedScalarLower.lean",
+      "sha256": "9f530779fead35868bacb68259d3ceaddad26c101201d8a6290336a7a55e5797",
+      "bytes": 7537
+    },
+    {
+      "path": "GraphMatrices/ConnectedScalarMax.lean",
+      "sha256": "cdba820f6067dc2c658ce5cd18d44839c3366b964ae754bdb8feedd68823d386",
+      "bytes": 5787
+    },
+    {
+      "path": "GraphMatrices/ConnectedScalarMaxBounds.lean",
+      "sha256": "040a00950e557cf133e47a9ea99ea7ed84df35ef74eba989b0af561737410fbb",
+      "bytes": 6033
+    },
+    {
+      "path": "GraphMatrices/ConnectedScalarMoments.lean",
+      "sha256": "f389661479967627cb69b9f2e1141b63a906d6c35544a0054440b06ce8f8f769",
+      "bytes": 29497
+    },
+    {
+      "path": "GraphMatrices/CoreColoredUpper.lean",
+      "sha256": "0bc4ee23b4fc9bebd400443d0b70fe9264e707d0230308f9ec1581e8337dc1d9",
+      "bytes": 6287
+    },
+    {
+      "path": "GraphMatrices/CoreLowerBound.lean",
+      "sha256": "32808b9c3a178b9514bf7638f5acf8b201a9a9c55c552d90294049be95e5517e",
+      "bytes": 3399
+    },
+    {
+      "path": "GraphMatrices/CoreUpperRates.lean",
+      "sha256": "22c29eb814645bb5fd1be962b8117d915a41ec63f1f8a7f4f884af597345947a",
+      "bytes": 6195
+    },
+    {
+      "path": "GraphMatrices/CriticalArithmetic.lean",
+      "sha256": "d9e8fb1b0d04bbd646206b76f9c25ab25aa05be975d896e05f55770b5df22385",
+      "bytes": 2307
+    },
+    {
+      "path": "GraphMatrices/CriticalCutoffNorm.lean",
+      "sha256": "a0681be4e6c384df2dc1b24ff58e2037644e9aea7999a7063edb85076eadae11",
+      "bytes": 6835
+    },
+    {
+      "path": "GraphMatrices/CriticalFactorAudit.lean",
+      "sha256": "3d4b41ea2e8b23a816ddf8a4ab5c2304f8a28bce306e59110874669e87ddb670",
+      "bytes": 594
+    },
+    {
+      "path": "GraphMatrices/CriticalFactorization.lean",
+      "sha256": "81d8e42101b111e1952e2420e9bc464dc0e4d432dcfdcaf46f4dc47b661ac14b",
+      "bytes": 12929
+    },
+    {
+      "path": "GraphMatrices/CriticalMiddleFactor.lean",
+      "sha256": "e56694414e896f94b1dca943b4ec99ace346a8334c22e0f8506658cee6ad202a",
+      "bytes": 3880
+    },
+    {
+      "path": "GraphMatrices/CriticalOccupationDegree.lean",
+      "sha256": "c052d2685ab9129964849b4cf48e530887eb4d45233493f6fb330ee922eb7c72",
+      "bytes": 8441
+    },
+    {
+      "path": "GraphMatrices/CriticalPatternUpper.lean",
+      "sha256": "485d836d355ae2dc4d1699d6b4f803c8bdfdec25619f17bbd663e0f05556f170",
+      "bytes": 5436
+    },
+    {
+      "path": "GraphMatrices/CriticalProductArithmetic.lean",
+      "sha256": "e0c3daae53a7ae2fdb37c0725a3ba7d7d84ef8a7d9cee5d24149183347ff0467",
+      "bytes": 2186
+    },
+    {
+      "path": "GraphMatrices/CriticalRoleCounts.lean",
+      "sha256": "16b484cdd6aff2d970a45a8007075a5633a54728ace94c3ee7fe9865e54488bd",
+      "bytes": 2290
+    },
+    {
+      "path": "GraphMatrices/CrossedEdges.lean",
+      "sha256": "b1186acc40deae996f1c34a5de2078d74ab68b6513c9d9d457846009eddf9fe7",
+      "bytes": 15494
+    },
+    {
+      "path": "GraphMatrices/CrossedGraphModel.lean",
+      "sha256": "f602b08ae25bd90e9c5df116ebbc7ce60a95fbbda6ae4c1877ccec43def09884",
+      "bytes": 7144
+    },
+    {
+      "path": "GraphMatrices/CrossedLowerBound.lean",
+      "sha256": "5e51fd618063021c9c08658f3b5312daff24df85e0f9e058c48cdaa6b27511d9",
+      "bytes": 8044
+    },
+    {
+      "path": "GraphMatrices/EmptyShape.lean",
+      "sha256": "6ee9374127f9b3ff8f71d926fab1ca5a540c0bd890ff7189b28bcda6da8043bc",
+      "bytes": 4587
+    },
+    {
+      "path": "GraphMatrices/EqualRolePoolConstruction.lean",
+      "sha256": "992ab40d0781d94b7dda22b6c0c5e0b1e3096a868672a457fdbfb670d10720dd",
+      "bytes": 2302
+    },
+    {
+      "path": "GraphMatrices/EqualRolePools.lean",
+      "sha256": "c7502bbd8685bf7616fdbd59e43e6f4f074f0fe1163d607b3b972dd5360838c1",
+      "bytes": 3598
+    },
+    {
+      "path": "GraphMatrices/FiberTensorization.lean",
+      "sha256": "8c65d8e2047f15d0f3636ca79e97e876e83f7cb5e1dddf0c0272f13e2a6f9934",
+      "bytes": 3731
+    },
+    {
+      "path": "GraphMatrices/FiniteL2.lean",
+      "sha256": "83072b149965312bcb3c8542256f9fa4a0bdce28346c8c4fb03b735bbc3bf2f6",
+      "bytes": 7438
+    },
+    {
+      "path": "GraphMatrices/FiniteLocalMoments.lean",
+      "sha256": "7f2ee608c5545648526ac0860cad6ed94decc1da01259e7511de4204bd15daa2",
+      "bytes": 8737
+    },
+    {
+      "path": "GraphMatrices/FinitePaleyZygmund.lean",
+      "sha256": "b97f808e15e9ebd92c25ae43196a88ee8603a40e186fcfc92ed450d7e5580597",
+      "bytes": 4355
+    },
+    {
+      "path": "GraphMatrices/FiniteProbability.lean",
+      "sha256": "bceb39e64edeb1adce65fff13fa92e084ca25dc7cd0dc0997b078c387b948de7",
+      "bytes": 13077
+    },
+    {
+      "path": "GraphMatrices/FloatingComponents.lean",
+      "sha256": "a4169fdb5240a067bd2dc9a0abdf13d51e8a5dab46bc2f557e3268f292bf1bf2",
+      "bytes": 28579
+    },
+    {
+      "path": "GraphMatrices/FloatingComponentScalar.lean",
+      "sha256": "e18b479e76f1149f10e5a4bb45cf5ad5f321d1732e0e69e53c1edbb5c56bdc81",
+      "bytes": 5081
+    },
+    {
+      "path": "GraphMatrices/FloatingDiagonalFactorization.lean",
+      "sha256": "cf040ba38c5a6bb97eb657acf38fc29a3c18dcfd4d786a869dc9f30f89c3491d",
+      "bytes": 9067
+    },
+    {
+      "path": "GraphMatrices/FloatingLogOrder.lean",
+      "sha256": "7dfa52dcbb337b77ad683c3ff91399c8072cc4270ed8ab8aacd45f169fe996cf",
+      "bytes": 2557
+    },
+    {
+      "path": "GraphMatrices/FloatingMaximumLower.lean",
+      "sha256": "0869a217b547bf32f16e83784877a9c9f565057bdf1288953ae3a905dd729736",
+      "bytes": 10051
+    },
+    {
+      "path": "GraphMatrices/FloatingOccupationDegree.lean",
+      "sha256": "fd4f040bd4f2ca9ff9c59fa35285b9aa0a211e2cc29fb4d3b5767d16b8eff06d",
+      "bytes": 2479
+    },
+    {
+      "path": "GraphMatrices/FloatingOccupationFactors.lean",
+      "sha256": "6c218e356f9bb49758c99aef37181e6e6473ad082e1e769658c21c75c20b5d29",
+      "bytes": 21988
+    },
+    {
+      "path": "GraphMatrices/FloatingOccupationNorm.lean",
+      "sha256": "8b0cea72ff20efbfd1b91ffdfaa802f6cffc52cac0c519ddfbd825f3a130b9b5",
+      "bytes": 3710
+    },
+    {
+      "path": "GraphMatrices/FloatingProductMax.lean",
+      "sha256": "f258a2e9a7410f84e58ade0527c2bf5e209f7875232ecf44c4347461ef1ba419",
+      "bytes": 6645
+    },
+    {
+      "path": "GraphMatrices/FloatingProductMaxBounds.lean",
+      "sha256": "dceb1e65e7737f2d0fecdaf366a6d671e4d0b2e2aa7ae6742279c3d1bb2e98cb",
+      "bytes": 4055
+    },
+    {
+      "path": "GraphMatrices/FloatingRolePartition.lean",
+      "sha256": "568ed1181cb640e01fc2f537d207df1fa082bdc60723c2d74d8dedb5651e9698",
+      "bytes": 4518
+    },
+    {
+      "path": "GraphMatrices/FourierColorProjection.lean",
+      "sha256": "0e90893178f93e572a81b2d34d961a5ba27f3940081d5fb9f93de1496051d3ce",
+      "bytes": 9654
+    },
+    {
+      "path": "GraphMatrices/FullClassification.lean",
+      "sha256": "027409e78b6544a36324d8e9ffa7894d6d0f670314c67789b1c279cfeb03c6d7",
+      "bytes": 1362
+    },
+    {
+      "path": "GraphMatrices/FullExpectedLower.lean",
+      "sha256": "ebe5000824e014c0b355fe9ce570053cf69042b75db9f270efc76072d94bd716",
+      "bytes": 4813
+    },
+    {
+      "path": "GraphMatrices/GenericExpectedLower.lean",
+      "sha256": "fc2fba35f9220187b811f84f68578ee70fd12a89d05e94374cea298e90badda8",
+      "bytes": 4000
+    },
+    {
+      "path": "GraphMatrices/GhostEmbedding.lean",
+      "sha256": "09032ff9322eb6b5aba0c62d3bef3e5d498d40c85c21d7e741a8882ed2546a1d",
+      "bytes": 9076
+    },
+    {
+      "path": "GraphMatrices/GlobalColoredFactorization.lean",
+      "sha256": "118832d4c2e6d7030e6f6ea8cead68a3ba2bfbf3b136eed5d11a45eae848f192",
+      "bytes": 9053
+    },
+    {
+      "path": "GraphMatrices/GlobalComponentReduction.lean",
+      "sha256": "09ff22c69003d83fcad60f342fffc57861b6388e100c8982d25ccfa9f0390d88",
+      "bytes": 14090
+    },
+    {
+      "path": "GraphMatrices/GlobalFactorIndependence.lean",
+      "sha256": "cb989d416db7d22b2558cacfca53387a96d3306f2cc219ebee2aad8af205f111",
+      "bytes": 7634
+    },
+    {
+      "path": "GraphMatrices/GlobalPackedLaw.lean",
+      "sha256": "e6cd8114a6731b85e7217be18d646b0655eaa0b6b6d52ff3af02aee5f89eece4",
+      "bytes": 4679
+    },
+    {
+      "path": "GraphMatrices/GlobalPackedPrimitive.lean",
+      "sha256": "f32652a829004497779abdb0a373f8c0c82e2f0d6a7df19ac34919dd906299ea",
+      "bytes": 5150
+    },
+    {
+      "path": "GraphMatrices/GlobalRootlessBounds.lean",
+      "sha256": "3ee8380b0b4f2a00c0b0c460dc6f41b6baa6605a84fd4601dc26f4330937a279",
+      "bytes": 5660
+    },
+    {
+      "path": "GraphMatrices/GlobalUpperAssembly.lean",
+      "sha256": "2bfea9d85c6571d380e940481c85db42af1beddb58d05d6d0103fe66e59a01f9",
+      "bytes": 12907
+    },
+    {
+      "path": "GraphMatrices/GradedProductBounds.lean",
+      "sha256": "854b039db69f9f7b46da9f009b912791355cc1e9f6769b002992dccacf3eebc6",
+      "bytes": 12391
+    },
+    {
+      "path": "GraphMatrices/GradedVacuumBound.lean",
+      "sha256": "e122626db2401f5becd44fe6e804becb72c059dd6c3f74e1a356ba5bc3138bbe",
+      "bytes": 5213
+    },
+    {
+      "path": "GraphMatrices/GraphCriticalPatterns.lean",
+      "sha256": "cc8820d267ed9bc9ab48d320568951448333bb3ef243e1188e291dbc330ae847",
+      "bytes": 8607
+    },
+    {
+      "path": "GraphMatrices/GraphMatrix.lean",
+      "sha256": "3f00400d36c5d08e4c6a802617726830f61d4a41222313d034cf56aca98f622c",
+      "bytes": 3845
+    },
+    {
+      "path": "GraphMatrices/GraphMomentTransfer.lean",
+      "sha256": "9a1964a859909dab7371ed69df0c404412bb932f5e2642db4cec7ce34cedaa70",
+      "bytes": 9245
+    },
+    {
+      "path": "GraphMatrices/GraphOccupationFactorization.lean",
+      "sha256": "e2b7237a602e946bca8c4307c4b8d786e9fa62c387d8d055fe9bf21012ae3def",
+      "bytes": 6170
+    },
+    {
+      "path": "GraphMatrices/GraphOccupationSchur.lean",
+      "sha256": "a4ed649fbeea17542ea86ca4486a450caa50ed493f5821da3ee11c7e34cb0345",
+      "bytes": 15196
+    },
+    {
+      "path": "GraphMatrices/GraphPatternAssignmentCount.lean",
+      "sha256": "b70d8ddcaa0d625c656c155a9622c9c4cb14a16471fac13042ee463cb3df24e5",
+      "bytes": 6087
+    },
+    {
+      "path": "GraphMatrices/GraphPoolAssignments.lean",
+      "sha256": "481855c6557e966d534113653bec98c83751b4b144145b6eb71bd89f5f319deb",
+      "bytes": 5784
+    },
+    {
+      "path": "GraphMatrices/GraphPoolWalshLift.lean",
+      "sha256": "61b9dc8aa6d689d12e6ac70a41a3d0309c454fea09bf62e04d5418752cc70cbc",
+      "bytes": 7520
+    },
+    {
+      "path": "GraphMatrices/GraphVacuumBounds.lean",
+      "sha256": "f39164dd1b8f3af756e7cc845de384bdf9610f9949aaf83190664629eef820b2",
+      "bytes": 3953
+    },
+    {
+      "path": "GraphMatrices/GraphWalshTransitions.lean",
+      "sha256": "ad9331da6f540970a471e70a84eba110e853271412cbc10acb747986703e6c26",
+      "bytes": 5913
+    },
+    {
+      "path": "GraphMatrices/HalfPowerRates.lean",
+      "sha256": "7a5abea0afc9db7ce33803b222bb4af2d0f6c97d7abe12a71e1ef4157a993b35",
+      "bytes": 2225
+    },
+    {
+      "path": "GraphMatrices/IndependentBlocks.lean",
+      "sha256": "63ace74f31046dd7e38b203b5bcd42853c2dd7c63e5f50326a70837bd60483ec",
+      "bytes": 4535
+    },
+    {
+      "path": "GraphMatrices/IndependentLpProduct.lean",
+      "sha256": "19df96aa0c2c6b43bfcbe4969e6889352a89d0f0ba8c5038ecd66df025df723d",
+      "bytes": 1101
+    },
+    {
+      "path": "GraphMatrices/IndependentSandwich.lean",
+      "sha256": "b833b23db7a6a299f8d020ee39656194e8e5ab12b6a7c066c225cd1c467de5d6",
+      "bytes": 10068
+    },
+    {
+      "path": "GraphMatrices/IndependentSignPullback.lean",
+      "sha256": "61caa352fe6a29a8e7d874eb9ff6dfb7580e774d6146259d89cc6242aa945df8",
+      "bytes": 2130
+    },
+    {
+      "path": "GraphMatrices/InjectiveBoundaryNorm.lean",
+      "sha256": "947a6a5eaf750962005f6b350d81d0045af38cc71e188a4c9f72c1cc8f8a11e9",
+      "bytes": 4436
+    },
+    {
+      "path": "GraphMatrices/InstanceTransport.lean",
+      "sha256": "6dff9bdd0808ba2ede434d2fe20fad957e745d6e278ab338c354814d4da05f2a",
+      "bytes": 1318
+    },
+    {
+      "path": "GraphMatrices/IsolatedFactorRates.lean",
+      "sha256": "81f2af4c49139d70e2e696b134cc5be4e2b6bd817ddf24a6317cf181297ad601",
+      "bytes": 1397
+    },
+    {
+      "path": "GraphMatrices/IsolatedInteriorReduction.lean",
+      "sha256": "7653d72e3b74204bc3bcd45f5d5b347d1154da6ae9a0b8911565a10ffc4e5913",
+      "bytes": 23751
+    },
+    {
+      "path": "GraphMatrices/LogarithmicOrders.lean",
+      "sha256": "1ed5ab50d6d6cec3e51d7e97941f124fdf13afb47e4139538a31ad0ff6b10039",
+      "bytes": 3438
+    },
+    {
+      "path": "GraphMatrices/LogMomentExtraction.lean",
+      "sha256": "cbacb3c8a0c95db830ed8abd968af8a1fc56ff457f9a0e1d2cd54cdb7584ef1f",
+      "bytes": 1342
+    },
+    {
+      "path": "GraphMatrices/MatrixAverageContraction.lean",
+      "sha256": "0fea3bb54a6563d9d36ae73cf2aafe892339bb745770964ded8c9729d68ec0c4",
+      "bytes": 6542
+    },
+    {
+      "path": "GraphMatrices/MatrixMask.lean",
+      "sha256": "f74fedd97a90bac98239c79eeec95672935f15cae05dab14e0dd15caf29c2b41",
+      "bytes": 1474
+    },
+    {
+      "path": "GraphMatrices/MatrixTail.lean",
+      "sha256": "0433fb305ae62bced661181590b0f6eaaeec6a57403c21e4b66237d6c62ef4cd",
+      "bytes": 6133
+    },
+    {
+      "path": "GraphMatrices/MomentProductBounds.lean",
+      "sha256": "a1441891bc06af0e7aacf47192e55b747f76ec5683f8f0e66d8cdc77cc7d2065",
+      "bytes": 3633
+    },
+    {
+      "path": "GraphMatrices/MomentRootBounds.lean",
+      "sha256": "a4b6881c3a07fbf6054e26ec959c72e7a84e788bee41484c49d8e887b69d0c79",
+      "bytes": 2786
+    },
+    {
+      "path": "GraphMatrices/NoIsolateLowerBound.lean",
+      "sha256": "1031922537ef5b85f30b4e31e4fab2b4a7685d0a494e42321770bcd154edd524",
+      "bytes": 5328
+    },
+    {
+      "path": "GraphMatrices/OccupationCommutator.lean",
+      "sha256": "23c71ea3e9975850255c5f3b7204f33f22f2d2ab6aa19ab3e77c85909cb3c53c",
+      "bytes": 30376
+    },
+    {
+      "path": "GraphMatrices/OccupationCreation.lean",
+      "sha256": "54d12b9a222525e89e4c80c82e6d3aa9a186d9629b89ee0c6a0f4d1ad93186e4",
+      "bytes": 28532
+    },
+    {
+      "path": "GraphMatrices/OccupationPatternNorm.lean",
+      "sha256": "aac72232add22d01717f3fb09da449732bfd30a3904c78f7b1fa31cd312e5054",
+      "bytes": 1891
+    },
+    {
+      "path": "GraphMatrices/OffDiagonalModel.lean",
+      "sha256": "5f19f401b5c51a38ec340364d512ab0d11f5e4a6fb46b3080cca5f8d19b4e36f",
+      "bytes": 11844
+    },
+    {
+      "path": "GraphMatrices/OperatorCertificates.lean",
+      "sha256": "0a74bda92933e195b692a44329eff3e4cac6ff2b46438be09ea2f22de68355a8",
+      "bytes": 26565
+    },
+    {
+      "path": "GraphMatrices/OrderedOccupationProducts.lean",
+      "sha256": "3ead5f7c69b60eaa42dd8f44e14638c6cdb5fd57df4bcb124981b85b0406c04a",
+      "bytes": 5360
+    },
+    {
+      "path": "GraphMatrices/PackedComponentLaw.lean",
+      "sha256": "a0cce441ffcbe8aedaf0e55ec0b1262e69b2c1a9f05c69f3bb9166c273056a2b",
+      "bytes": 2733
+    },
+    {
+      "path": "GraphMatrices/PackedComponentPrimitive.lean",
+      "sha256": "87e4297f463f12f8da7c2afac1770ef19c2303b3352f3f4a9bda45fb6271e45b",
+      "bytes": 8663
+    },
+    {
+      "path": "GraphMatrices/PairingAnalyticBounds.lean",
+      "sha256": "661792799799a9d35961c76bbc329ec719b4e8377e5655ab98aa353b8db836c3",
+      "bytes": 1937
+    },
+    {
+      "path": "GraphMatrices/PairingGrowth.lean",
+      "sha256": "2c7165e5f684c96faf82a1c925eff42e3d8936c35d50960eeb121e3185e8b550",
+      "bytes": 4392
+    },
+    {
+      "path": "GraphMatrices/PartialBlockParity.lean",
+      "sha256": "c092a8dce0c5218d28ecff42071b4a5d3c4c2d1e760962e6fa523410eabebf36",
+      "bytes": 4268
+    },
+    {
+      "path": "GraphMatrices/PoolPrimitive.lean",
+      "sha256": "d8217a31b5da36b29be7873aa3ee6c60e06bcc797e1ac772a5fc12c466b4937f",
+      "bytes": 6280
+    },
+    {
+      "path": "GraphMatrices/PoolRateComparison.lean",
+      "sha256": "75fed9d0e792298a67e203cc3db4de5f38b877e6cabb888e47f73fc0033a2d1f",
+      "bytes": 2637
+    },
+    {
+      "path": "GraphMatrices/PositiveMoments.lean",
+      "sha256": "dc254d8514c0509477bd16764117971a72fc0cb851caf50f0579c572fc845358",
+      "bytes": 3436
+    },
+    {
+      "path": "GraphMatrices/ProductMaxBounds.lean",
+      "sha256": "49182bbedd8a80e3132eddcd108a9ad08ff74a413f6986f102f78aa0a0ace644",
+      "bytes": 5128
+    },
+    {
+      "path": "GraphMatrices/RealOperatorBridge.lean",
+      "sha256": "e6e88970b811ffcef7c061fb7798b302302db3b48fd2604465880dac9437086a",
+      "bytes": 9009
+    },
+    {
+      "path": "GraphMatrices/RectangularWalshLift.lean",
+      "sha256": "1f12d60e533096ee650d18daa572ebcbebad6e101fd42944a4a6b82439e0edfb",
+      "bytes": 3782
+    },
+    {
+      "path": "GraphMatrices/RegisterProductBounds.lean",
+      "sha256": "7968e01ad527cdd9ae624d7d8ff4aad657c4c29cad5e83b0b3b1e0b671bc3801",
+      "bytes": 3559
+    },
+    {
+      "path": "GraphMatrices/RoleColoring.lean",
+      "sha256": "e28f806a1f3d014ad54223aeae5af36d244d1b7149568af8ca97d8024f3fce64",
+      "bytes": 11350
+    },
+    {
+      "path": "GraphMatrices/RootedComponentPrimitive.lean",
+      "sha256": "92934c8391a70692d4b43fd1015d145b9b5109030bb2bf7e5beacba66ddae96a",
+      "bytes": 7333
+    },
+    {
+      "path": "GraphMatrices/RootedScalarCreation.lean",
+      "sha256": "f81cbf367ee1309a73740ae73801ff9af46f94142e48aa1a52c8b73e9786576a",
+      "bytes": 4672
+    },
+    {
+      "path": "GraphMatrices/SampleAmplification.lean",
+      "sha256": "bfa2199fa921c00dfab10fc73f2f3d6ba0af8bfaa72d06c415d7403f357dac3b",
+      "bytes": 2875
+    },
+    {
+      "path": "GraphMatrices/ScalarAnalyticHelpers.lean",
+      "sha256": "72776e1728f4c00be6a6a2611031814f873fc10f11fd1d744d63668d3713b85e",
+      "bytes": 3774
+    },
+    {
+      "path": "GraphMatrices/ScalarLogOrder.lean",
+      "sha256": "eafe8670ef9774bcef88c201f201be109d2c1f3030fd42e640b53a2bc0827d5b",
+      "bytes": 5137
+    },
+    {
+      "path": "GraphMatrices/ScalarMomentBounds.lean",
+      "sha256": "df074ef7a90b4ec4fbaf2ed8f7109d431be1c0b173005837e51cd06ef80e01ea",
+      "bytes": 4934
+    },
+    {
+      "path": "GraphMatrices/ScalarThreshold.lean",
+      "sha256": "43310b0a4481c86376131d561782daabec93b402c519ad0815069d5b0a7e3f24",
+      "bytes": 1710
+    },
+    {
+      "path": "GraphMatrices/SchurBound.lean",
+      "sha256": "0010b26ab5fe1cb9f9cdf558b061fd20d1c444639716ddaecae62bc363c46a3b",
+      "bytes": 3090
+    },
+    {
+      "path": "GraphMatrices/ScopeEdgeFamilies.lean",
+      "sha256": "d1908b4a913787f5cd9734ca5f6ab1f2ddc8ba14c957655eb021dde43ecdb201",
+      "bytes": 10030
+    },
+    {
+      "path": "GraphMatrices/SecondFourthLp.lean",
+      "sha256": "c77ec7840105cbf0581c30b1723d6b3fea3e77482fd1e7f7f7df2d8cd909eb82",
+      "bytes": 1377
+    },
+    {
+      "path": "GraphMatrices/SecondMoment.lean",
+      "sha256": "2e9d9baa5264445a93a87c7dab2884b88a29b337f383d5e6bc7685ae52cf1998",
+      "bytes": 8059
+    },
+    {
+      "path": "GraphMatrices/SeparatorBlocks.lean",
+      "sha256": "9fa5470d6429b66216c55994dbb222bd49b1d9bbd0650e35d84ba320c7d885ae",
+      "bytes": 5956
+    },
+    {
+      "path": "GraphMatrices/SeparatorFactorization.lean",
+      "sha256": "897bab0175752f76671820585dc12998cc4c788bb42d65e92552e60e5196a795",
+      "bytes": 18854
+    },
+    {
+      "path": "GraphMatrices/SeparatorGauge.lean",
+      "sha256": "e37c4529b97a45380ca1ce567314732bb1f793bf84c2a536e35321770cea84cb",
+      "bytes": 15345
+    },
+    {
+      "path": "GraphMatrices/SeparatorNormLower.lean",
+      "sha256": "60323a7f006b1ad4d13bd4608cb14b85fbb22256804ca97c52e931cce321b8d3",
+      "bytes": 7756
+    },
+    {
+      "path": "GraphMatrices/SeparatorRateIdentities.lean",
+      "sha256": "61488ce7a536a318bf8517c74e2e9683911af0d4c16b905180932e3165ed5069",
+      "bytes": 4282
+    },
+    {
+      "path": "GraphMatrices/Separators.lean",
+      "sha256": "fe3c3ee5e19b201c99e2028a35c131e0673675d16d8ecc20b514324e17738b03",
+      "bytes": 21192
+    },
+    {
+      "path": "GraphMatrices/SeparatorSideBounds.lean",
+      "sha256": "01291d4d796351176d45b0eb0528e6dbd7c07d78099cda9ede8bf6c73d51564a",
+      "bytes": 11788
+    },
+    {
+      "path": "GraphMatrices/SeparatorSideIso.lean",
+      "sha256": "629aeb5b231fc146baa948fb967ce8e6d45b7f3a71a7618256c6cf01d1e5b3c0",
+      "bytes": 3152
+    },
+    {
+      "path": "GraphMatrices/SeparatorSideMatrix.lean",
+      "sha256": "7a85578fa105f0c33f95948faeb881cbe9b7fadf8a627846056d0f2bf363a950",
+      "bytes": 10234
+    },
+    {
+      "path": "GraphMatrices/SideCreatorTransport.lean",
+      "sha256": "095f403e4e687eb47bf849e17bd317bd8a7eb6ad01270074dc98741206a58544",
+      "bytes": 16436
+    },
+    {
+      "path": "GraphMatrices/SignGraphDegree.lean",
+      "sha256": "1dea2f53a01789557e03d3c356ffedbca869989d25bf54b9142f04267fbc9c28",
+      "bytes": 5301
+    },
+    {
+      "path": "GraphMatrices/SignProductLaw.lean",
+      "sha256": "b7a7702b170a1c4ae0f329b32548a7245a1c1efd2350baad2c825ce28a423840",
+      "bytes": 2345
+    },
+    {
+      "path": "GraphMatrices/SpectralNorm.lean",
+      "sha256": "d2b800ff6f8e209b09bc59d5f03419311358765db14b686721bea126967bd43d",
+      "bytes": 8085
+    },
+    {
+      "path": "GraphMatrices/StrictHall.lean",
+      "sha256": "41f73ba5939809ab2a446518b4d80b70bbce0b06cba1d4b86f938a11591ac40b",
+      "bytes": 4485
+    },
+    {
+      "path": "GraphMatrices/UnrootedPoolScalar.lean",
+      "sha256": "e779375728ee95bd2c904867577abe81b76a6a353c2211b8f92a394ee890be9c",
+      "bytes": 5416
+    },
+    {
+      "path": "GraphMatrices/UnrootedPoolUpper.lean",
+      "sha256": "45626b7b18653e427fdca67afd599eda634283d3807885771a80f40edc535177",
+      "bytes": 4938
+    },
+    {
+      "path": "GraphMatrices/UnrootedScalarLp.lean",
+      "sha256": "97e6acfebf497390ccee5f934c93c024c1269d85d92bba4f8671eb2ceaf9d6e0",
+      "bytes": 3357
+    },
+    {
+      "path": "GraphMatrices/UnrootedScalarMoments.lean",
+      "sha256": "784fb32f307262c960ff7b23b6a784b1131c9e8246d0a18fbd81bd4eb5bb16e5",
+      "bytes": 3277
+    },
+    {
+      "path": "GraphMatrices/UpperLogOrder.lean",
+      "sha256": "a929c1c2aede53fb61f8830ff01172a31bb476c817f8ea18787036a250b94097",
+      "bytes": 3222
+    },
+    {
+      "path": "GraphMatrices/VacuumMomentExtraction.lean",
+      "sha256": "fc652d4331d6cfc3a326913adf437abecd787fa64b1618785b973a6223638fda",
+      "bytes": 2293
+    },
+    {
+      "path": "GraphMatrices/Walsh.lean",
+      "sha256": "f25caa9fadfd119cc7347000a41e5301360bb4ff3541c241a429819cb025473d",
+      "bytes": 3688
+    },
+    {
+      "path": "GraphMatrices/WalshFiniteL2.lean",
+      "sha256": "8a9c01fb0f1a94caabedd48d98c87b88f515cc0b3bc567d8ea8034b440d15664",
+      "bytes": 3569
+    },
+    {
+      "path": "GraphMatrices/WalshFourthMoment.lean",
+      "sha256": "09e7c3efa5af23723db43b38060d10914033b3f81154e8f34483cdb71469a851",
+      "bytes": 8594
+    },
+    {
+      "path": "GraphMatrices/WalshLocalDegree.lean",
+      "sha256": "5bb52796533353a328ec619d816e37d14f1bcac29b6d2eb5967fadb016827485",
+      "bytes": 3520
+    },
+    {
+      "path": "lake-manifest.json",
+      "sha256": "3b73a0efb5ae3fb5c7deff463d4ef88f2f9e7ecffad12cb59db7d4fe2e252a09",
+      "bytes": 3631
+    },
+    {
+      "path": "lakefile.lean",
+      "sha256": "7bcb4b9502b5b4028f678116b7721f9e5b1c090b9695057afa60ed1d3bd28541",
+      "bytes": 386
+    },
+    {
+      "path": "lean-toolchain",
+      "sha256": "302cd63c54178885b89e669f33b38f12f4dd7ae7e5cac537b3203e3768d8fb2b",
+      "bytes": 25
+    },
+    {
+      "path": "verify.ps1",
+      "sha256": "38d3977121dfb33ea5a8948df6377b9b852834a174c83cb3d74c4aac237716f3",
+      "bytes": 4382
+    }
+  ]
+}
