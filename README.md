@@ -1,6 +1,6 @@
 # Sharp Bounds for Graph Matrices
 
-This repository contains the completed fixed-shape graph-matrix formalization in a Palomar Challenge/Comparator layout. The main theorem covers every finite simple shape and every fixed positive real moment order. A Palomar submission has not been made; author details and formalization submission metadata remain to be supplied before submission. This repository is licensed under the [MIT License](LICENSE).
+This repository contains the completed fixed-shape graph-matrix formalization in a Palomar Challenge/Comparator layout. The main theorem covers every finite simple shape and every fixed positive real moment order. The project metadata, sources, authorship, automation disclosures, and review status are recorded in [formalization.yaml](formalization.yaml). This repository is licensed under the [MIT License](LICENSE).
 
 ## The statement and proof are separate
 

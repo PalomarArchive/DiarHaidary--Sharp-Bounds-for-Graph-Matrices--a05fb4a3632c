@@ -1,0 +1,38 @@
+{
+  "status": "pass",
+  "formalization_sha256": "6a48674778db4e8b45e10a36baa6a90a903f95cc66141bdbcc4bf2b78c5c914b",
+  "formalization_bytes": 10852,
+  "metadata_is_regular_file": true,
+  "palomar_profile_version": 4,
+  "palomar_submission_commit": "ef2fa1eadcb246c2346ddba39b52eaa53d4bb763",
+  "schema_repository_commit": "99c678e569c7c4c0772db297c5ddd5e4c9b6322e",
+  "schema_path": "schema/v0.4.schema.json",
+  "schema_sha256": "59404cdd6861f64392336026ccfca7ec28db45bc392b71bd71d0444c47e3780b",
+  "schema_errors": [],
+  "arxiv_taxonomy": {
+    "math.PR": "Probability",
+    "math.CO": "Combinatorics"
+  },
+  "msc2020_taxonomy": {
+    "60B20": "Random matrices (probabilistic aspects)",
+    "05C80": "Random graphs (graph-theoretic aspects)",
+    "03B35": "Mechanization of proofs and logical operations"
+  },
+  "result_origin": "source-based",
+  "repository_role": "substantive-development",
+  "source_count": 8,
+  "declared_license": "MIT",
+  "review_status": "self-assessed",
+  "authors": [
+    "Diar Heidary"
+  ],
+  "responsible_maintainers": [
+    {
+      "name": "Diar Heidary"
+    }
+  ],
+  "limitations": [
+    "This invokes the official Palomar metadata profile and v0.4 JSON schema only; it does not run Lean, Comparator, NanoDa, GitHub source fetch, licensee, or Palomar registration."
+  ],
+  "checked_at": "2026-09-08T18:05:40.564928+00:00"
+}

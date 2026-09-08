@@ -1,0 +1,194 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Sharp Bounds for Graph Matrices"
+  description: >-
+    A Lean formalization of matching polynomial and logarithmic orders for the
+    norm of every fixed finite simple graph matrix in the globally injective
+    dense independent-sign model. For each fixed positive real moment order p,
+    the pth norm moment to the power 1/p is bounded above and below by positive
+    shape-dependent constants times n^((h+i0-s)/2) log(2n)^(b*/2). Here h is the
+    number of graph roles, i0 counts isolated interior roles, s is the minimum
+    boundary-separator size, and b* is the maximum number of attached floating
+    components over minimum separators. The expected-norm specialization and
+    the half-integer logarithmic exponent are also proved.
+  authors:
+    - "Diar Heidary"
+  license: "MIT"
+  responsible_maintainers:
+    - "Diar Heidary"
+
+# The full proof development is included in GraphMatrices/. This repository
+# is the substantive development, so no wrapper repository field is needed.
+classification:
+  arxiv: ["math.PR", "math.CO"]
+  msc2020: ["60B20", "05C80", "03B35"]
+
+sources:
+  - title: "The polynomial and logarithmic order of every fixed dense sign graph matrix"
+    type: "technical report"
+    id: "Graph Matrices technical report 96, 8 September 2026"
+    location: "https://github.com/DiarHaidary/Sharp-Bounds-for-Graph-Matrices/blob/c53cda9025c038b8de0b48edb0888d7b8a4900f0/docs/sources/96_graph_matrix_logarithmic_classification.md"
+    relationship: "formalizes"
+    note: >-
+      Theorem 1, equation (2.1), is the principal source statement; equation
+      (2.2) is its expected-norm specialization. This is an internal report
+      produced during the same research project, not an independent publication
+      or external endorsement. Later growing-moment and tail claims in the
+      report are outside the compared formalization. This source relationship
+      does not assert publication priority.
+  - title: "Critical separator operators and connected creation commutators"
+    type: "technical report"
+    id: "Graph Matrices technical report 97, 8 September 2026"
+    location: "https://github.com/DiarHaidary/Sharp-Bounds-for-Graph-Matrices/blob/c53cda9025c038b8de0b48edb0888d7b8a4900f0/docs/sources/97_critical_separator_occupation_upper.md"
+    relationship: "adapts"
+    note: "Internal source for the occupation-operator upper bound and critical-separator assembly; Lean uses explicit finite matrices and counting bounds."
+  - title: "Separator extremes survive in the graph-matrix norm"
+    type: "technical report"
+    id: "Graph Matrices technical report 98, 8 September 2026"
+    location: "https://github.com/DiarHaidary/Sharp-Bounds-for-Graph-Matrices/blob/c53cda9025c038b8de0b48edb0888d7b8a4900f0/docs/sources/98_separator_extremes_lower_bound.md"
+    relationship: "adapts"
+    note: "Internal source for role-color projection, conditional scalar extrema, and the matching separator lower bound."
+  - title: "Connected floating fields and the critical occupation operators"
+    type: "technical report"
+    id: "Graph Matrices technical report 90"
+    location: "https://github.com/DiarHaidary/Sharp-Bounds-for-Graph-Matrices/blob/c53cda9025c038b8de0b48edb0888d7b8a4900f0/docs/sources/90_connected_floating_moments.md"
+    relationship: "adapts"
+    note: "Internal source for connected scalar moment counting."
+  - title: "Maximum exponents of all connected floating components"
+    type: "technical report"
+    id: "Graph Matrices technical report 95"
+    location: "https://github.com/DiarHaidary/Sharp-Bounds-for-Graph-Matrices/blob/c53cda9025c038b8de0b48edb0888d7b8a4900f0/docs/sources/95_connected_component_maximum_classification.md"
+    relationship: "adapts"
+    note: "Internal source for conditional moments and connected-component maximum estimates."
+  - title: "Graph Matrices: Norm Bounds and Applications"
+    type: "preprint"
+    id: "arXiv:1604.03423v5"
+    location: "https://arxiv.org/abs/1604.03423v5"
+    relationship: "background"
+    note: "Prior graph-matrix model, separator polynomial exponent, and role-color averaging method; see Corollary 5.6."
+    author_endorsement: "not-contacted"
+  - title: "Matrix Chaos Inequalities and Chaos of Combinatorial Type"
+    type: "preprint"
+    id: "arXiv:2412.18468v2"
+    location: "https://arxiv.org/abs/2412.18468v2"
+    relationship: "background"
+    note: "Related matrix-chaos estimates and multipartite lower bounds; see Theorem 4.8 and Remark 4.9."
+    author_endorsement: "not-contacted"
+  - title: "Sum-of-Squares Lower Bounds for Independent Set in Ultra-Sparse Random Graphs"
+    type: "preprint"
+    id: "arXiv:2406.18429v1"
+    location: "https://arxiv.org/abs/2406.18429v1"
+    relationship: "background"
+    note: "Precedent for separator-relative dangling components in a different, sparse random-graph model."
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "SparseFockFormal"
+    relationship: "adapts"
+    note: >-
+      Four generic modules from the author's earlier local Lean project were
+      ported with namespace and import changes: FiniteL2, FiniteProbability,
+      FiniteLocalMoments, and MatrixTail. The original-source SHA-256 hashes,
+      scope of reuse, and adapted copies are preserved in docs/provenance.md
+      and GraphMatrices/. Building this repository does not require that
+      earlier local project or any uncommitted external proof source.
+
+status:
+  scope: >-
+    The three compared declarations prove the complete fixed-shape,
+    fixed-positive-real-moment classification, its expected-norm specialization,
+    and a nonnegative half-integer logarithmic exponent. Shapes may have
+    overlapping, unequal, or empty boundaries; original boundary-free
+    components, isolated interior roles, and the empty shape are included.
+    All embeddings are globally injective, and all edges use the same symmetric
+    array of independent off-diagonal fair signs. Sharp leading constants,
+    uniform bounds for growing shapes or moment orders, tail bounds,
+    almost-sure statements, and asymptotic limited-independence corollaries
+    are not among the compared results. The proof development has no sorry
+    holes; the three deliberate theorem holes in the independently compiled
+    Challenge are excluded from the counts below.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        A human-directed agent workflow developed the mathematical arguments,
+        wrote Lean proofs, invoked Lean and Mathlib tactics, ran builds and
+        axiom audits, and prepared the Challenge/Solution package. Parallel
+        agents worked on proof modules and performed separate statement and
+        model reviews. The preceding research also used user-supplied Claude
+        feedback to correct an earlier conjecture. Exact model identifiers
+        for all historical runs were not retained in this repository.
+      prompting_notes: >-
+        The author directed the graph-matrix research, requested sustained
+        work on the conjecture, required a complete Lean formalization, and
+        requested the Palomar package. Agent tasks included proving individual
+        modules, checking the theorem against the intended graph model, and
+        auditing proof dependencies.
+  spend_usd: "not tracked"
+  notes: >-
+    Diar Heidary is the human project author and responsible maintainer
+    (GitHub: https://github.com/DiarHaidary). AI made material contributions
+    to the mathematical development, formal proof, and documentation. The
+    author and maintainer fields do not assert that the proofs were written
+    manually or that independent human peer review has occurred.
+
+fidelity:
+  divergences: >-
+    The compared result follows report 96, Theorem 1, for fixed p > 0. Some
+    intermediate estimates use coarser constants and explicit finite counting;
+    no sharp leading constant is claimed. Other claims in that report,
+    including growing-moment, tail, almost-sure, and asymptotic
+    limited-independence statements, are outside this formalization's
+    compared scope. No additional unproved estimate hypotheses are added to
+    the main theorem. Source reports retain historical remarks about the
+    then-unfinished formalization; current verification records are separate.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: >-
+    Internal agent reviews checked the graph model and Challenge statements;
+    these are documented in docs/challenge-review.md and
+    docs/challenge-signature-review.md. The local Lean build and endpoint
+    audit passed. The all-theorem audit recorded 2,565 theorem declarations
+    using only propext, Classical.choice, and Quot.sound. Saved diagnostic
+    comparisons of Challenge and Solution are not the official Comparator
+    check. The local Comparator/NanoDa runner was blocked before starting
+    because its Linux host lacked the required Landlock ABI. GitHub Actions
+    results must be inspected separately. No completed Palomar verification,
+    independent-kernel replay, registration, or external human peer review
+    is claimed by this metadata.
+
+alignment:
+  namespace: "GraphMatrices"
+  statements:
+    - source: "Report 96, Theorem 1, equation (2.1)"
+      lean: "GraphMatrices.Classification.full_dense_sign_classification"
+      module: "GraphMatrices.FullClassification"
+      status: "proved"
+      note: "Two-sided eventual bounds on every fixed positive real norm moment at the stated polynomial and logarithmic rate."
+    - source: "Report 96, equation (2.2)"
+      lean: "GraphMatrices.Classification.expected_dense_sign_classification"
+      module: "GraphMatrices.FullClassification"
+      status: "proved"
+      note: "The expected-norm specialization, with the same shape-dependent exponents."
+    - source: "Report 96, equation (1.4) and the discussion following equation (2.3)"
+      lean: "GraphMatrices.Classification.classification_logarithmic_exponent"
+      module: "GraphMatrices.FullClassification"
+      status: "proved"
+      note: "The logarithmic exponent is half a nonnegative integer, determined by attached floating components over minimum separators."
+
+acknowledgements: >-
+  Lean, Mathlib, and their contributors supply the foundational proof
+  infrastructure. Prior graph-matrix and matrix-chaos research is identified
+  in the source entries and docs/provenance.md. The earlier SparseFockFormal
+  infrastructure is credited above. Bibliographic credit does not imply
+  source-author endorsement of this project.

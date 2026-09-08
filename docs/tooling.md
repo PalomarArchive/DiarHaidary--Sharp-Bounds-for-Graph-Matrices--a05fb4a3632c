@@ -7,6 +7,17 @@ submission service, or require author, license, or `formalization.yaml` fields.
 `comparator.json` selects the three imported classification declarations. Its
 empty `definition_names` array means there are no definition holes; it does not
 disable Comparator's recursive comparison of definitions used in the statements.
+
+The root [`formalization.yaml`](../formalization.yaml) supplies the submission
+metadata. Its separate [metadata check](../verification/metadata-check.json)
+passed the official Palomar profile and formalization.yaml v0.4 JSON schema,
+including the bundled subject taxonomies. That record identifies the exact
+validator and schema revisions. The check calls
+`load_formalization_metadata` and `normalized_provenance` from PalomarSubmission
+`scripts/submission_contract.py`, then validates
+the parsed data with `jsonschema.Draft7Validator` and the schema repository
+file `schema/v0.4.schema.json`. It does not claim a full Palomar verification.
+Older dated layout records predate this metadata addition.
 The only permitted axioms are `propext`, `Quot.sound`, and `Classical.choice`.
 NanoDa is required and cannot be disabled by the local validator.
 

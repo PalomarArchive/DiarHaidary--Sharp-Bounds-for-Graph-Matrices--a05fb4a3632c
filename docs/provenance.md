@@ -126,9 +126,10 @@ an earlier conjecture. These are material AI contributions, not evidence of
 external human review.
 
 The internal statement and model reviews are task-separated agent reviews
-within the same project. They are not human peer review. No named human
-formalizer, maintainer, referee, or source-author endorsement is inferred
-from the user's account name or from tool use.
+within the same project. They are not human peer review. Diar Heidary is the
+user-confirmed public author and responsible maintainer, recorded in
+[`formalization.yaml`](../formalization.yaml). These credits do not imply
+manual authorship of every proof, human peer review, or source-author endorsement.
 
 The original `Lean/verification/full_classification.json` records a completed
 check at `2026-09-08T16:07:05.0252283Z`: the exact unconditional endpoint was
