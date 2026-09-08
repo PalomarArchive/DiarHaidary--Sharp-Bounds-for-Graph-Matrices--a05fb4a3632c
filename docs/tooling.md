@@ -121,12 +121,17 @@ The same policy is used for the subsequent Comparator run. Tool and source
 hashes are recorded and checked. Only the fresh project's `.lake` directory is
 writable by the outer boundary.
 
-The pinned Comparator already passes Landrun's command delimiter correctly, so
-the older template's delimiter adapter is unnecessary. No fake Landrun, disabled
-NanoDa, extra axiom, or unrestricted verification mode is provided. Although the
-upstream tools request `--best-effort`, the runner will not proceed unless its
-minimum ABI check and the active composed-boundary controls pass. This follows
-the registry's documented reason for requiring active confinement controls.
+Comparator invokes the pinned registry's `landrun_passthrough.py` adapter.
+It supplies the fixed Git settings that Comparator's nested sandbox otherwise
+drops, preventing failed host Git configuration reads from making Lake treat
+cached dependencies as changed. It also preserves the command delimiter for
+exporter arguments. The adapter executes the real Landrun binary, and its source
+is included in the executable allowlist and protected tool hashes. This runner
+does not set the protected-Challenge shortcut, so both modules are built.
+
+NanoDa remains required. Although upstream tools request `--best-effort`, the
+runner will not proceed unless its minimum ABI check and active confinement
+controls pass. The outer filesystem, network, and systemd policies are unchanged.
 
 This is local proof verification, not the complete registry submission pipeline:
 registry intake, publication, author/license validation, and a fresh independent

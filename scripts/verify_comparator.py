@@ -127,6 +127,7 @@ def verify(args: argparse.Namespace, report: dict) -> None:
         "lean4export": directories["lean4export"] / ".lake/build/bin/lean4export",
         "nanoda": directories["nanoda"] / "target/release/nanoda_bin",
         "landrun": bin_dir / "landrun",
+        "landrun_adapter": directories["palomar_submission"] / "scripts/landrun_passthrough.py",
     }
     if not all(path.is_file() for path in binaries.values()):
         raise RuntimeError("A pinned tool build did not produce its expected executable")
@@ -158,7 +159,11 @@ def verify(args: argparse.Namespace, report: dict) -> None:
         "HOME": str(sandbox_home), "TMPDIR": str(sandbox_tmp), "LANG": "C.UTF-8",
         "LEAN_ABORT_ON_PANIC": "1", "GIT_CONFIG_GLOBAL": "/dev/null",
         "GIT_CONFIG_NOSYSTEM": "1", "GIT_TERMINAL_PROMPT": "0",
-        "COMPARATOR_LANDRUN": str(binaries["landrun"]),
+        # Comparator clears the child environment. The pinned registry adapter
+        # restores fixed Git isolation settings and preserves lean4export's --.
+        # It invokes real Landrun; the outer boundary below also keeps Landrun.
+        "COMPARATOR_LANDRUN": str(binaries["landrun_adapter"]),
+        "PALOMAR_LANDRUN_REAL": str(binaries["landrun"]),
         "COMPARATOR_LEAN4EXPORT": str(binaries["lean4export"]),
         "COMPARATOR_NANODA": str(binaries["nanoda"]),
     }
