@@ -112,8 +112,8 @@ The proof also builds on Lean and Mathlib. The project toolchain is Lean
 [`db584cd6d46c92f209a44c0f1c829460d327499d`](https://github.com/leanprover-community/mathlib4/tree/db584cd6d46c92f209a44c0f1c829460d327499d).
 The manifest records the other transitive dependencies. Dependency authorship
 and existing notices remain distinct from authorship of this development.
-This technical provenance note does not assign a license or assert licensing
-rights on behalf of any person.
+This repository is licensed under the [MIT License](../LICENSE). External
+dependencies retain their respective licenses and notices.
 
 ## Development and review process
 
