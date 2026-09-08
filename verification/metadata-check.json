@@ -1,7 +1,7 @@
 {
   "status": "pass",
-  "formalization_sha256": "6a48674778db4e8b45e10a36baa6a90a903f95cc66141bdbcc4bf2b78c5c914b",
-  "formalization_bytes": 10852,
+  "formalization_sha256": "460207f4addf0962574467be9775c59b97e476744c745637dec140c93fb969ab",
+  "formalization_bytes": 10788,
   "metadata_is_regular_file": true,
   "palomar_profile_version": 4,
   "palomar_submission_commit": "ef2fa1eadcb246c2346ddba39b52eaa53d4bb763",
@@ -34,5 +34,5 @@
   "limitations": [
     "This invokes the official Palomar metadata profile and v0.4 JSON schema only; it does not run Lean, Comparator, NanoDa, GitHub source fetch, licensee, or Palomar registration."
   ],
-  "checked_at": "2026-09-08T18:05:40.564928+00:00"
+  "checked_at": "2026-09-08T18:10:15.882072+00:00"
 }
